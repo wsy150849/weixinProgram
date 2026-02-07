@@ -1,4 +1,11 @@
+const NODE_ENV = process.env.NODE_ENV || 'development';
+
 module.exports = {
+  // 环境配置
+  env: NODE_ENV,
+  isDevelopment: NODE_ENV === 'development',
+  isProduction: NODE_ENV === 'production',
+
   // 服务器配置
   server: {
     port: process.env.PORT || 3000

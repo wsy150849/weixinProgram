@@ -1,8 +1,8 @@
 // 配置文件
 module.exports = {
   // 后端API地址
-  // baseUrl: 'http://159.75.35.139:3001/api', // 服务器
-  baseUrl: 'http://localhost:3000/api', // 开发
+  baseUrl: 'http://159.75.35.139:3001/api', // 服务器
+  // baseUrl: 'http://localhost:3000/api', // 开发
 
   // 记账类型
   type: {

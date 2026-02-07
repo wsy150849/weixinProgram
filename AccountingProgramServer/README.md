@@ -39,7 +39,14 @@ npm install
 
 ### 2. 配置环境变量
 
-复制 `.env.example` 为 `.env`，并填写配置：
+项目提供两种环境配置：
+
+- `.env.development` - 开发环境配置
+- `.env.production` - 生产环境配置
+
+开发环境会使用 `.env.development`，生产环境会使用 `.env.production`。
+
+也可以复制 `.env.example` 为 `.env` 进行自定义配置：
 
 ```bash
 cp .env.example .env
