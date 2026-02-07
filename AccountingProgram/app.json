@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/list/list",
+    "pages/add/add",
+    "pages/statistics/statistics",
+    "pages/user/user"
+  ],
+  "tabBar": {
+    "color": "#ffffff",
+    "selectedColor": "#8b5cf6",
+    "backgroundColor": "#0a0a0f",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/list/list",
+        "text": "明细"
+      },
+      {
+        "pagePath": "pages/user/user",
+        "text": "我的"
+      }
+    ]
+  },
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "CYBER 账记",
+    "navigationBarBackgroundColor": "#0a0a0f"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

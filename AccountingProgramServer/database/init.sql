@@ -1,0 +1,44 @@
+-- 创建数据库
+CREATE DATABASE IF NOT EXISTS accounting_db DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE accounting_db;
+
+-- 用户表
+CREATE TABLE IF NOT EXISTS users (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  openid VARCHAR(100) NOT NULL UNIQUE COMMENT '微信openid',
+  nickName VARCHAR(100) DEFAULT '' COMMENT '昵称',
+  avatarUrl VARCHAR(500) DEFAULT '' COMMENT '头像URL',
+  createTime DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  updateTime DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  INDEX idx_openid (openid)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户表';
+
+-- 用户会话表
+CREATE TABLE IF NOT EXISTS user_sessions (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  userId INT NOT NULL COMMENT '用户ID',
+  sessionToken VARCHAR(100) NOT NULL UNIQUE COMMENT '会话token',
+  openid VARCHAR(100) NOT NULL COMMENT '微信openid',
+  isValid TINYINT DEFAULT 1 COMMENT '是否有效 1有效 0无效',
+  createTime DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  expireTime DATETIME DEFAULT NULL COMMENT '过期时间',
+  INDEX idx_token (sessionToken),
+  INDEX idx_userid (userId)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户会话表';
+
+-- 记账记录表
+CREATE TABLE IF NOT EXISTS records (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  userId INT NOT NULL COMMENT '用户ID',
+  type TINYINT NOT NULL COMMENT '类型 1收入 2支出',
+  amount DECIMAL(10,2) NOT NULL COMMENT '金额',
+  category VARCHAR(50) NOT NULL COMMENT '分类',
+  remark VARCHAR(500) DEFAULT '' COMMENT '备注',
+  recordDate DATE NOT NULL COMMENT '记账日期',
+  createTime DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  updateTime DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  INDEX idx_userid (userId),
+  INDEX idx_type (type),
+  INDEX idx_date (recordDate)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='记账记录表';

@@ -1,0 +1,118 @@
+<view class="container">
+  <!-- 背景装饰 -->
+  <view class="bg-decoration"></view>
+  <view class="bg-grid"></view>
+
+  <!-- 欢迎卡片 -->
+  <view class="welcome-card">
+    <view class="cyber-border"></view>
+    <view class="welcome-content">
+      <view class="welcome-left">
+        <view class="welcome-text">
+          <text class="title">CYBER 账记</text>
+          <text class="subtitle">>> 记录你的收支数据流</text>
+        </view>
+        <view class="login-section" wx:if="{{!isLogin}}">
+          <button class="login-btn" bindtap="onLogin">
+            <text class="btn-text">⚡ 链接账户</text>
+          </button>
+        </view>
+        <view class="user-info" wx:else>
+          <text class="nickname">{{userInfo.nickName}}</text>
+          <view class="status-badge">
+            <view class="status-dot"></view>
+            <text class="status-text">在线</text>
+          </view>
+        </view>
+      </view>
+      <view class="welcome-right">
+        <view class="avatar-wrapper" wx:if="{{isLogin}}">
+          <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+          <view class="avatar-ring"></view>
+        </view>
+        <view class="logo-icon" wx:else>◈</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-actions">
+    <view class="section-header">
+      <view class="header-line"></view>
+      <text class="header-title">快捷操作</text>
+    </view>
+    <view class="actions-grid">
+      <view class="action-card income-card" bindtap="onAddIncome">
+        <view class="card-glow"></view>
+        <view class="card-inner">
+          <view class="icon-wrapper">
+            <text class="icon">⟠</text>
+          </view>
+          <text class="label">记收入</text>
+          <text class="sub-label">INCOME</text>
+        </view>
+      </view>
+      <view class="action-card expense-card" bindtap="onAddExpense">
+        <view class="card-glow"></view>
+        <view class="card-inner">
+          <view class="icon-wrapper">
+            <text class="icon">◈</text>
+          </view>
+          <text class="label">记支出</text>
+          <text class="sub-label">EXPENSE</text>
+        </view>
+      </view>
+      <view class="action-card list-card" bindtap="onViewList">
+        <view class="card-glow"></view>
+        <view class="card-inner">
+          <view class="icon-wrapper">
+            <text class="icon">▣</text>
+          </view>
+          <text class="label">账单</text>
+          <text class="sub-label">RECORDS</text>
+        </view>
+      </view>
+      <view class="action-card stats-card" bindtap="onViewStatistics">
+        <view class="card-glow"></view>
+        <view class="card-inner">
+          <view class="icon-wrapper">
+            <text class="icon">▤</text>
+          </view>
+          <text class="label">统计</text>
+          <text class="sub-label">STATS</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日概览 -->
+  <view class="today-summary" wx:if="{{isLogin}}">
+    <view class="section-header">
+      <view class="header-line"></view>
+      <text class="header-title">今日数据</text>
+    </view>
+    <view class="summary-cards">
+      <view class="summary-card income-card">
+        <view class="card-header">
+          <text class="icon">⟠</text>
+          <text class="label">收入</text>
+        </view>
+        <text class="value income-value">+{{todaySummary.income || '0.00'}}</text>
+      </view>
+      <view class="summary-card expense-card">
+        <view class="card-header">
+          <text class="icon">◈</text>
+          <text class="label">支出</text>
+        </view>
+        <text class="value expense-value">-{{todaySummary.expense || '0.00'}}</text>
+      </view>
+      <view class="summary-card balance-card">
+        <view class="card-header">
+          <text class="icon">◈</text>
+          <text class="label">结余</text>
+        </view>
+        <text class="value balance-value">{{todaySummary.balance || '0.00'}}</text>
+      </view>
+    </view>
+  </view>
+</view>

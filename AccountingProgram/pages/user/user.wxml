@@ -1,0 +1,75 @@
+<view class="container">
+  <view class="bg-decoration"></view>
+  <view class="bg-grid"></view>
+
+  <!-- 用户信息卡片 -->
+  <view class="user-section">
+    <view class="section-header">
+      <view class="header-line"></view>
+      <text class="header-title">用户信息</text>
+    </view>
+    <view class="user-card">
+      <view class="card-glow"></view>
+      <view class="cyber-border"></view>
+      <view class="avatar-wrapper" wx:if="{{isLogin && userInfo.avatarUrl}}">
+        <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+        <view class="avatar-ring"></view>
+      </view>
+      <view class="avatar-wrapper avatar-placeholder" wx:else>
+        <text class="avatar-placeholder-icon">◈</text>
+        <view class="avatar-ring"></view>
+      </view>
+      <view class="user-info">
+        <view class="nickname">{{userInfo.nickName || '未登录'}}</view>
+        <view class="info-row" wx:if="{{userInfo.createTime}}">
+          <text class="info-icon">▣</text>
+          <text class="info-text">注册时间: {{userInfo.createTime}}</text>
+        </view>
+        <view class="status-badge" wx:if="{{isLogin}}">
+          <view class="status-dot"></view>
+          <text class="status-text">在线</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作列表 -->
+  <view class="menu-section">
+    <view class="section-header">
+      <view class="header-line"></view>
+      <text class="header-title">功能菜单</text>
+    </view>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="onUpdateInfo">
+        <view class="item-left">
+          <view class="item-icon">◈</view>
+          <text class="item-label">修改资料</text>
+        </view>
+        <view class="arrow">▸</view>
+      </view>
+      <view class="menu-item" bindtap="onAbout">
+        <view class="item-left">
+          <view class="item-icon">▣</view>
+          <text class="item-label">关于</text>
+        </view>
+        <view class="arrow">▸</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出按钮 -->
+  <view class="action-section" wx:if="{{isLogin}}">
+    <button class="logout-btn" bindtap="onLogout">
+      <text class="btn-icon">✕</text>
+      <text class="btn-text">退出登录</text>
+    </button>
+  </view>
+
+  <!-- 登录按钮 -->
+  <view class="action-section" wx:if="{{!isLogin}}">
+    <button class="login-btn" bindtap="onLogin">
+      <text class="btn-icon">⚡</text>
+      <text class="btn-text">链接账户</text>
+    </button>
+  </view>
+</view>

@@ -1,0 +1,99 @@
+<view class="container">
+  <view class="bg-decoration"></view>
+  <view class="bg-grid"></view>
+
+  <!-- 时间选择 -->
+  <view class="date-selector">
+    <view class="cyber-line"></view>
+    <picker mode="date" value="{{startDate}}" end="{{endDate}}" bindchange="onStartDateChange">
+      <view class="date-btn">
+        <text class="icon">◈</text>
+        <text>{{startDate || '开始日期'}}</text>
+      </view>
+    </picker>
+    <text class="separator">▸</text>
+    <picker mode="date" value="{{endDate}}" start="{{startDate}}" bindchange="onEndDateChange">
+      <view class="date-btn">
+        <text class="icon">◈</text>
+        <text>{{endDate || '结束日期'}}</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 总览卡片 -->
+  <view class="overview">
+    <view class="overview-item income">
+      <view class="item-glow"></view>
+      <view class="label">总收入</view>
+      <view class="amount">+{{overview.income || '0.00'}}</view>
+    </view>
+    <view class="overview-item expense">
+      <view class="item-glow"></view>
+      <view class="label">总支出</view>
+      <view class="amount">-{{overview.expense || '0.00'}}</view>
+    </view>
+    <view class="overview-item balance">
+      <view class="item-glow"></view>
+      <view class="label">结余</view>
+      <view class="amount">{{overview.balance || '0.00'}}</view>
+    </view>
+  </view>
+
+  <!-- 收入分类统计 -->
+  <view class="chart-section" wx:if="{{incomeStats.length > 0}}">
+    <view class="section-title">
+      <view class="title-line"></view>
+      <view class="title-content">
+        <text class="dot income-dot"></text>
+        <text>收入分类</text>
+      </view>
+    </view>
+    <view class="chart-list">
+      <view class="chart-item" wx:for="{{incomeStats}}" wx:key="category">
+        <view class="category-info">
+          <text class="category-name">{{item.category}}</text>
+          <text class="category-percent">{{item.percent}}%</text>
+        </view>
+        <view class="progress-bar">
+          <view class="progress-bg"></view>
+          <view class="progress income-progress" style="width: {{item.percent}}%">
+            <view class="progress-glow"></view>
+          </view>
+        </view>
+        <view class="amount income-amount">+{{item.amount}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 支出分类统计 -->
+  <view class="chart-section" wx:if="{{expenseStats.length > 0}}">
+    <view class="section-title">
+      <view class="title-line"></view>
+      <view class="title-content">
+        <text class="dot expense-dot"></text>
+        <text>支出分类</text>
+      </view>
+    </view>
+    <view class="chart-list">
+      <view class="chart-item" wx:for="{{expenseStats}}" wx:key="category">
+        <view class="category-info">
+          <text class="category-name">{{item.category}}</text>
+          <text class="category-percent">{{item.percent}}%</text>
+        </view>
+        <view class="progress-bar">
+          <view class="progress-bg"></view>
+          <view class="progress expense-progress" style="width: {{item.percent}}%">
+            <view class="progress-glow"></view>
+          </view>
+        </view>
+        <view class="amount expense-amount">-{{item.amount}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{incomeStats.length === 0 && expenseStats.length === 0}}">
+    <view class="empty-icon">◈</view>
+    <text>暂无统计数据</text>
+  </view>
+</view>

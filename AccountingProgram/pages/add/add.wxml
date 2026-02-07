@@ -1,0 +1,74 @@
+<view class="container">
+  <view class="bg-decoration"></view>
+  <view class="bg-grid"></view>
+
+  <view class="header">
+    <view class="header-line"></view>
+    <text class="page-title">◆ 添加记录</text>
+  </view>
+
+  <view class="form">
+    <!-- 类型选择 -->
+    <view class="type-section">
+      <view class="section-label">选择类型</view>
+      <view class="type-selector">
+        <view class="type-card {{type === 1 ? 'active' : ''}}" bindtap="selectType" data-type="1">
+          <view class="type-icon">⟠</view>
+          <text class="type-text">收入</text>
+          <text class="type-sub">INCOME</text>
+        </view>
+        <view class="type-card {{type === 2 ? 'active' : ''}}" bindtap="selectType" data-type="2">
+          <view class="type-icon">◈</view>
+          <text class="type-text">支出</text>
+          <text class="type-sub">EXPENSE</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 金额输入 -->
+    <view class="amount-section">
+      <view class="section-label">输入金额</view>
+      <view class="amount-input-wrapper">
+        <text class="currency">¥</text>
+        <input class="amount-input" type="digit" placeholder="0.00" bindinput="onAmountInput" value="{{amount}}" />
+      </view>
+    </view>
+
+    <!-- 分类选择 -->
+    <view class="category-section">
+      <view class="section-label">选择分类</view>
+      <view class="category-grid">
+        <view class="category-item {{category === item ? 'selected' : ''}}" wx:for="{{categories}}" wx:key="*this" bindtap="selectCategory" data-category="{{item}}">
+          <view class="category-icon">{{categoryIcons[item] || '◈'}}</view>
+          <text class="category-name">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 日期选择 -->
+    <view class="date-section">
+      <view class="section-label">选择日期</view>
+      <picker mode="date" value="{{date}}" bindchange="onDateChange">
+        <view class="date-picker">
+          <text class="date-icon">▣</text>
+          <text class="date-text">{{date || '点击选择日期'}}</text>
+          <text class="arrow">▸</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 备注输入 -->
+    <view class="remark-section">
+      <view class="section-label">备注（可选）</view>
+      <view class="remark-input-wrapper">
+        <input class="remark-input" type="text" placeholder="添加备注..." bindinput="onRemarkInput" value="{{remark}}" />
+      </view>
+    </view>
+  </view>
+
+  <view class="footer">
+    <button class="submit-btn" bindtap="onSubmit">
+      <text class="btn-text">✓ 保存记录</text>
+    </button>
+  </view>
+</view>
